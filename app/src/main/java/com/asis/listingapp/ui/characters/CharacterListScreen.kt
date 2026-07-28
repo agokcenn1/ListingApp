@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 
 @Composable
 fun CharacterListScreen(
+    onCharacterClick: (Int) -> Unit,
     modifier: Modifier= Modifier,
     viewModel: CharacterListViewModel = hiltViewModel()
 ){
@@ -51,9 +52,9 @@ fun CharacterListScreen(
                     character ->
                     CharacterCard(
                         character=character,
-                        onClick = {
+                        onClick = { onCharacterClick(character.id) }
 
-                        }
+
                     )
                 }
             }

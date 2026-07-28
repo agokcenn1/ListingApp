@@ -26,6 +26,7 @@ fun CharacterCard(
     modifier: Modifier = Modifier
 ) {
     Card(
+        onClick=onClick,
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp)
     ) {

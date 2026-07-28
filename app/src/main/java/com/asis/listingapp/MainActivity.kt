@@ -1,20 +1,17 @@
 package com.asis.listingapp
 // Android'in "veri taşıyıcı" sınıfı. Ekran döndüğünde state saklamak için kullanılır.
 
-import android.os.Bundle// Compose ile çalışan Activity tipi. Eski AppCompatActivity'nin Compose muadili.
+import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import com.asis.listingapp.ui.characters.CharacterListScreen
 import com.asis.listingapp.ui.theme.ListingAppTheme
 import dagger.hilt.android.AndroidEntryPoint// Hilt'in enjeksiyon anotasyonu.
+import com.asis.listingapp.ui.navigation.AppNavigation
 
 
 /**
@@ -36,9 +33,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ListingAppTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    // Eski "Greeting(...)" yerine bizim ekranimiz:
-                    CharacterListScreen(
-                        // Scaffold'un guvenli boslugunu ekrana uygula (status bar altinda kalmasin)
+                    AppNavigation(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
