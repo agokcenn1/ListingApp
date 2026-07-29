@@ -30,6 +30,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import com.asis.listingapp.domain.model.Character
+import androidx.compose.ui.platform.LocalContext
+import coil.request.ImageRequest
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,11 +101,17 @@ private fun CharacterDetailContent(
             .verticalScroll((rememberScrollState()))
     ) {
         AsyncImage(
-            model = character.imageUrl,
-            contentDescription =character.name,
+            model = ImageRequest.Builder(LocalContext.current)   // Context'i Compose'dan al
+                .data(character.imageUrl)                        // yuklenecek URL
+                .crossfade(true)                                 // ← yumusak belirme efekti (varsayilan ~200ms)
+                .build(),
+            contentDescription = character.name,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxWidth().aspectRatio(1f)
+            modifier = Modifier
+                .fillMaxWidth()
+                .aspectRatio(1f)
         )
+
         Column(
             modifier = Modifier.padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
